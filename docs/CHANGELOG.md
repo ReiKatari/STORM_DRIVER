@@ -1,5 +1,11 @@
 # 📜 STORM DRIVER Changelog
 
+### 13.0.0 (01.12.2026)
+- **Унифицированное ядро Mesa Turnip 27.0.0-R3 (Vulkan 1.4.368, commit `c5ef4bd`):** Единая унифицированная сборка для Adreno 6xx, Adreno 7xx и Adreno 8xx (`810/825/830/840`, Snapdragon 8 Elite Gen 5 `SM8850` / `SM8750`), гарантирующая корректное определение через `vulkan.adreno_gen8.so`, `vulkan.adreno_a7xx.so`, `vulkan.freedreno.so` и `libvulkan_freedreno.so`.
+- **Анти-краш и аппаратные патчи нового поколения:** Интегрированы актуальные патчи KGSL Context Recovery (защита от каскадных сбросов GPU после тяжелых сцен), Android 15/16 `AIMapper5` gralloc и `UBWC` swapchain usage, `gralloc_flushall`, Vauzi Mutable UBWC, OneUI UBWC Hint, квирки тайлинга для Adreno 710/720/722 Gen 1, а также исправления Adreno 8xx LRZ color mask, `resolve cr_cntl`, `ir3 cat4_rpt`, mesh и compute-шейдеров.
+- **Профили Tier 9 для Nintendo Switch 2 и Snowdrop:** Добавлены выделенные driconf-профили для *Fire Emblem: Fortune's Weave* (`04007EF01F8AE000`), *Mario Kart World* (`0400C3F00006E000`), *Donkey Kong Bananza* (`040038A01F818000`), *Mario Tennis Fever* (`04004201C6E40000`), *Ocarina of Time* (`0400486024DEC000`) и *Mario + Rabbids: Sparks of Hope* (`0100317013770000` / `01005CA00F966000` / `010068D01440C000`), исключающие гонки concurrent binning и сохраняющие корректную глубину.
+- **Верификация Zero-Hallucination driconf и подпись STORM SERTIFICATE:** Все опции `00-storm.conf`, `drirc`, `drirc.conf` и `drirc.xml` сверены со строками `.rodata` ELF-бинарника, архив подписан `STORM SERTIFICATE` с POSIX-правами `0755` (`.so`) и `0644` (конфиги и метаданные).
+
 ### 12.0.0 (12.11.2026)
 - **Поколенческое обновление Turnip до Vulkan 1.4.367:** Интеграция новейших сборок Turnip поколения Gen8 (V39-patched, 8,460,728 B) с нативной аппаратной поддержкой Adreno 830 (SM8750) / Adreno 840 (SM8850) Snapdragon 8 Elite, a8xx, a7xx и OneUI, а также оптимизированной сборки Turnip 27.0.0-R2-Oneui (8,362,496 B) для чипсетов Adreno 7xx/6xx.
 - **Искоренение деструктивных опций в driconf:** Полное удаление вредоносных параметров `tu_dont_care_as_load` (устранено наложение кадров, двоение и фантомные изображения / frame ghosting из-за принудительного превращения DONT_CARE в LOAD), `disable_conservative_lrz`, `tu_ignore_frag_depth_direction` и `tu_override_uncached_as_cache_coherent`.
