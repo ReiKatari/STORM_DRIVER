@@ -1,43 +1,23 @@
-# STORM DRIVER
+<p align="center">
+  <img src="assets/icon.png" alt="STORM DRIVER" width="128" height="128"/>
+</p>
 
-**Универсальный кастомный высокопроизводительный графический драйвер Vulkan нового поколения для мобильных и настольных платформ на базе открытой кодовой базы Mesa Turnip и PanVK**
+<h1 align="center">STORM DRIVER</h1>
 
----
+<p align="center">
+  <img src="https://img.shields.io/badge/Graphics_API-Vulkan_1.3_%2F_1.4-8b5cf6?style=for-the-badge" alt="Graphics API Vulkan 1.3 / 1.4"/>
+  <img src="https://img.shields.io/badge/Codebase-Mesa_Turnip_%26_PanVK-06b6d4?style=for-the-badge&logo=c&logoColor=white" alt="Codebase Mesa Turnip & PanVK"/>
+  <img src="https://img.shields.io/badge/GPU-Adreno_6xx--8xx_%26_Mali-10b981?style=for-the-badge" alt="GPU Adreno 6xx-8xx & Mali"/>
+  <img src="https://img.shields.io/badge/Platform-Android_%26_Linux-3b82f6?style=for-the-badge&logo=android&logoColor=white" alt="Platform Android & Linux"/>
+  <img src="https://img.shields.io/badge/Build_Stack-C%2B%2B20_%2F_Meson_%2F_NDK-6366f1?style=for-the-badge&logo=cplusplus&logoColor=white" alt="Build Stack C++20 / Meson / NDK"/>
+  <img src="https://img.shields.io/badge/Automation-PowerShell_%2F_Bash_%2F_Python-f59e0b?style=for-the-badge&logo=gnubash&logoColor=white" alt="Automation PowerShell / Bash / Python"/>
+</p>
 
-## **О проекте**
+## Описание
 
-**STORM DRIVER** - это специализированный оптимизированный графический драйвер Vulkan, разработанный для мобильных графических процессоров **Qualcomm Adreno 6xx, 7xx, 8xx** (включая Snapdragon 8 Elite Gen 5 `SM8850` / Adreno 840 Oryon v2, Snapdragon 8 Elite `SM8750` / Adreno 830, линейку Adreno 710/720/722 и 730-750, а также Adreno 6xx) и **ARM Mali / Immortalis** (Bifrost, Valhall).
+**STORM DRIVER** - специализированный кастомный графический драйвер Vulkan нового поколения, созданный на базе открытого кода Mesa Turnip и PanVK для мобильных графических ускорителей Qualcomm Adreno 6xx, 7xx, 8xx (включая Snapdragon 8 Elite Gen 5 SM8850 с Adreno 840 и Snapdragon 8 Elite SM8750 с Adreno 830) и ARM Mali / Immortalis (Bifrost, Valhall). Драйвер нацелен на достижение максимальной частоты кадров, стабильного времени кадра без троттлинга и перегрева, предотвращение утечек видеопамяти в длительных игровых сессиях и устранение графических артефактов в играх и эмуляторах под Android и Linux.
 
-Драйвер ориентирован на обеспечение высочайшей производительности, стабильности кадровой частоты, предотвращение троттлинга и перегрева, устранение утечек видеопамяти при длительных игровых сессиях, а также на ликвидацию графических артефактов в играх и эмуляторах на Android и Linux.
-
----
-
-## **Технологический стек**
-
-- **Языки и компиляторы**: C, C++20, Python, Meson, Ninja, Android NDK (API 35+)
-- **Графический API**: Vulkan 1.3 / 1.4 API Specifications, WSI, Android SurfaceFlinger LTPO 1-120Hz
-- **Архитектуры GPU**: Qualcomm Adreno (A6xx, A7xx, A830 / A840 Snapdragon 8 Elite), ARM Mali (Bifrost, Valhall, Immortalis)
-- **Компилятор шейдеров**: IR3 Shader Compiler с глобальным планированием и ZSTD-сжатием дискового кэша
-
----
-
-## **Ключевые особенности и архитектурные решения**
-
-- **Поддержка Adreno 840 (SM8850 Snapdragon 8 Elite Gen 5 Oryon v2) и Adreno 830**: аппаратная калибровка регистров `reg_size_vec4 = 96`, макро-тайлинг 24 МБ GMEM, поддержка 16 слайсов L2-кэша и Wave64 Occupancy.
-- **Интеграция наработок Vauzi-17 для Adreno 710/720/722**: строгое выравнивание шага GMEM-тайлов (64/128-byte stride alignment), устраняющее полосы, градиентный шум и расслоение текстур.
-- **Автоматическая защита от утечек памяти при длительных сессиях (4PDA #33080 Fix)**: интеллектуальный тайм-аут LRU-кэша буферных объектов (`tu_bo_cache_max_age_ms = 180000`), реклейм субаллокатора памяти и автоматическая очистка неиспользуемых пулов дескрипторов каждые 180 секунд без статтеров.
-- **Изолированная 8-уровневая архитектура движков (Engine Architecture Tiers)**: строгое разграничение параметров конвейера, тайлинга и барьеров для различных графических движков (Tier 0-8), исключающее взаимное влияние настроек между играми.
-- **Аппаратная защита 2D-атласа шрифтов в Diablo II: Resurrected и Xenoblade Chronicles X**: устранение гонки данных concurrent binning, ликвидация просадок FPS и сохранение целостности глифов шрифтов и спрайтов.
-- **Защита вершинных буферов в Xenoblade Chronicles X: Definitive Edition**: внедрение `vertex_buffer_oob_guard` и `robust_buffer_access2`, устраняющее краши при использовании модов и фанатских локализаций.
-- **Поддержка спецификаций Vulkan 1.4**: задействованы современные расширения Khronos, включая динамический локальный рендеринг и прямое копирование изображений с хоста.
-- **Samsung OneUI UBWC 5.0 Framebuffer Lossless Guard**: предотвращение артефактов на внешних swapchain-буферах в устройствах Galaxy.
-- **Eco-Cool DVFS и LTPO 1-120Hz Frame Pacing**: микро-сон кольцевого буфера KGSL при простое между кадрами для снижения нагрева аккумулятора.
-- **Аппаратное отсечение геометрии для Mali**: Early Z-Cull и Forward Pixel Kill для чипов Dimensity и Exynos.
-- **Оптимизированные профили для популярных игр**: The Legend of Zelda: Tears of the Kingdom, Breath of the Wild, Metroid Prime Remastered, Xenoblade Chronicles, Red Dead Redemption, Bayonetta 3 и десятков других проектов.
-
----
-
-## **Поддерживаемые платформы и GPU**
+### Таблица совместимости GPU и платформ
 
 | Архитектура | Процессоры / Платформы | Графический ускоритель |
 | :--- | :--- | :--- |
@@ -46,32 +26,340 @@
 | **Adreno 6xx** | Snapdragon 888, 870, 865, 855, 845, 778G, 765G, 720G | Adreno 660, 650, 640, 630, 642L, 620, 619, 618, 610 |
 | **ARM Mali** | MediaTek Dimensity, Helio, Samsung Exynos, Google Tensor | Mali-G710, G78, G77, G76, G72, G57, G52, Immortalis |
 
----
+## Происхождение и форки
 
-## **Установка и использование**
+Проект **STORM DRIVER** создан как специализированная доработка открытых драйверов Mesa Turnip и PanVK для устранения узких мест мобильной графики в современных играх и эмуляторах: перегрева и троттлинга, утечек памяти при длительных сессиях, артефактов GMEM-тайлинга и сбоев конвейера на чипах Snapdragon и ARM Mali.
 
-1. Получите архив драйвера: `STORM_DRIVER.zip`.
-2. Запустите поддерживаемое приложение или эмулятор.
-3. Откройте **Настройки ➔ Менеджер драйверов GPU**.
-4. Нажмите **Установить** и укажите файл `STORM_DRIVER.zip`.
-5. Выберите **STORM DRIVER** в качестве активного графического драйвера.
+## Описание технологического стека
 
----
+- **Системные языки и компиляция**: C, C++20, Android NDK, Meson, Ninja, CMake.
+- **Графический API и вывод**: Vulkan 1.3 / 1.4 API Specifications, WSI, Android SurfaceFlinger LTPO 1-120Hz, KGSL.
+- **Архитектуры GPU**: Qualcomm Adreno (A6xx, A7xx, A830 / A840) и ARM Mali (Bifrost, Valhall, Immortalis).
+- **Компилятор шейдеров и кэш**: IR3 Shader Compiler с глобальным планированием инструкций и ZSTD-сжатием дискового кэша.
+- **Скрипты сборки и упаковки**: PowerShell-скрипты автоматизации (`package_driver_*.ps1`), Bash-скрипты патчинга и сборки (`.sh`), Python-утилита упаковки (`.py`).
 
-## **Сборка из исходного кода**
+## Ключевые возможности
 
-### Требования к окружению:
-- Операционная система: Linux (Ubuntu 22.04+ / Debian 12+) или Windows с подсистемой WSL2
-- Android NDK: r28+
-- Инструменты сборки: Python 3.10+, Meson 1.3+, Ninja 1.11+, CMake 3.25+
+- **Поддержка Adreno 840 (SM8850) и Adreno 830 (SM8750)**: аппаратная калибровка регистров `reg_size_vec4 = 96`, макро-тайлинг 24 МБ GMEM, поддержка 16 слайсов L2-кэша и Wave64 Occupancy для Snapdragon 8 Elite и Snapdragon 8 Elite Gen 5.
+- **Исправление Vauzi-17 для Adreno 710/720/722**: строгое выравнивание шага GMEM-тайлов (64/128-byte stride alignment), полностью устраняющее полосы, градиентный шум и расслоение текстур.
+- **Защита от утечек памяти в длительных сессиях (4PDA #33080 Fix)**: тайм-аут LRU-кэша буферных объектов (`tu_bo_cache_max_age_ms = 180000`), реклейм субаллокатора и фоновая очистка пулов дескрипторов каждые 180 секунд без микрофризов.
+- **Изолированная 8-уровневая архитектура движков (Engine Architecture Tiers 0-8)**: раздельная настройка параметров конвейера, тайлинга и барьеров для разных движков без взаимного влияния между играми.
+- **Аппаратная защита 2D-атласа шрифтов**: устранение гонки данных concurrent binning, падений FPS и искажения глифов/спрайтов в Diablo II: Resurrected и Xenoblade Chronicles X.
+- **Защита вершинных буферов в Xenoblade Chronicles X: Definitive Edition**: механизмы `vertex_buffer_oob_guard` и `robust_buffer_access2` предотвращают вылеты при запуске модов и фанатских переводов.
+- **Спецификации Vulkan 1.3 и Vulkan 1.4**: поддержка современных расширений Khronos, включая динамический локальный рендеринг и прямое копирование изображений со стороны хоста.
+- **Samsung OneUI UBWC 5.0 Framebuffer Lossless Guard**: защита от визуальных артефактов на внешних swapchain-буферах смартфонов и планшетов Galaxy.
+- **Eco-Cool DVFS и LTPO 1-120Hz Frame Pacing**: микро-сон кольцевого буфера KGSL в паузах между кадрами для снижения нагрева и экономии заряда батареи.
+- **Оптимизации для ARM Mali и игровые профили**: аппаратное отсечение геометрии Early Z-Cull и Forward Pixel Kill для Dimensity/Exynos, а также готовые профили для Zelda: Tears of the Kingdom, Breath of the Wild, Metroid Prime Remastered, Xenoblade Chronicles, Red Dead Redemption и Bayonetta 3.
 
-```bash
-# Применение набора патчей к исходному коду Mesa
-./scripts/apply_patches.sh /path/to/mesa-src
+## Поддерживаемые платформы и форматы
 
-# Сборка драйвера
-./scripts/build-storm-driver.sh --ndk /path/to/android-ndk
+- **Qualcomm Adreno 8xx**: Snapdragon 8 Elite Gen 5 (SM8850 / Adreno 840), Snapdragon 8 Elite (SM8750 / Adreno 830).
+- **Qualcomm Adreno 7xx**: Snapdragon 8 Gen 3, 8 Gen 2, 8+ Gen 1, 8 Gen 1, 7+ Gen 2, 7s Gen 2, 7 Gen 3, 7+ Gen 3 (Adreno 750, 740, 730, 725, 722, 720, 710).
+- **Qualcomm Adreno 6xx**: Snapdragon 888, 870, 865, 855, 845, 778G, 765G, 720G (Adreno 660, 650, 640, 630, 642L, 620, 619, 618, 610).
+- **ARM Mali и Immortalis**: MediaTek Dimensity, Helio, Samsung Exynos, Google Tensor (Bifrost, Valhall, Mali-G710, G78, G77, G76, G72, G57, G52, Immortalis).
+- **Целевые ОС и окружение сборки**: Android (API 35+), Linux (Ubuntu / Debian) и Windows с подсистемой WSL2 для кросс-компиляции и упаковки.
 
-# Упаковка дистрибутива
-python3 scripts/package_driver.py --out build/STORM_DRIVER.zip
-```
+## Установка и запуск
+
+- **Установка готового пакета драйвера**: загрузите архив `STORM_DRIVER.zip` из раздела релизов и откройте поддерживаемое приложение или эмулятор.
+- **Активация в менеджере GPU**: перейдите в Настройки -> Менеджер драйверов GPU, нажмите Установить, укажите файл `STORM_DRIVER.zip` и выберите **STORM DRIVER** активным драйвером.
+- **Подготовка среды сборки из исходников**: используйте Linux (Ubuntu / Debian) или Windows с подсистемой WSL2, установив Android NDK, Python, Meson, Ninja и CMake.
+- **Применение патчей и компиляция**: выполните `./scripts/apply_patches.sh /path/to/mesa-src` и соберите драйвер через `./scripts/build-storm-driver.sh --ndk /path/to/android-ndk`.
+- **Упаковка дистрибутива**: сформируйте установочный пакет командой `python3 scripts/package_driver.py --out build/STORM_DRIVER.zip` или с помощью PowerShell-скриптов упаковки `package_driver_*.ps1`.
+
+## Благодарности
+
+- **Базовые проекты и драйверы**: Mesa 3D, Turnip (Freedreno Vulkan), PanVK (ARM Mali Vulkan), Khronos Vulkan API Specifications.
+- **Наработки и исправления сообщества**: интеграция патчей Vauzi-17 для Adreno 710/720/722 и исправления утечек видеопамяти 4PDA #33080.
+- **Инструменты сборки и рантайма**: Android NDK, Meson, Ninja, CMake, Python, PowerShell, Bash, ZSTD, Android SurfaceFlinger и KGSL.
+- **Дизайн-система и экосистема**: единая стандартизация и автоматизация упаковки в рамках экосистемы STORM.
+
+## Локализация и описание на 16 языках
+
+<details>
+<summary><strong>Deutsch</strong></summary>
+
+<div>
+
+**Hochleistungsfähiger Vulkan-Treiber auf Basis von Mesa Turnip und PanVK für Adreno und ARM Mali GPUs.**
+
+- Volle Unterstützung für Qualcomm Adreno 6xx-8xx (inklusive Adreno 840 und 830) sowie ARM Mali / Immortalis.
+- Automatischer Schutz vor VRAM-Lecks durch LRU-Cache-Bereinigung alle 180 Sekunden ohne Mikroruckler.
+- Isolierte 8-Stufen-Engine-Profile, Vauzi-17 GMEM-Stride-Ausrichtung sowie Schutz für Font-Atlanten und Vertex-Puffer.
+- Vulkan 1.3 / 1.4 Support, Samsung OneUI UBWC Framebuffer Guard, Eco-Cool DVFS und LTPO 1-120Hz Frame Pacing.
+
+Laden Sie `STORM_DRIVER.zip` herunter und wählen Sie das Paket im GPU-Treiber-Manager Ihrer App oder Ihres Emulators aus.
+
+</div>
+
+</details>
+
+<details>
+<summary><strong>English</strong></summary>
+
+<div>
+
+**High-performance custom Vulkan driver built on Mesa Turnip and PanVK for Qualcomm Adreno and ARM Mali GPUs.**
+
+- Full hardware support for Qualcomm Adreno 6xx-8xx (including Adreno 840 and Adreno 830) and ARM Mali / Immortalis GPUs.
+- Automatic long-session memory leak protection with 180-second LRU buffer cache reclamation and zero frame stutters.
+- Isolated 8-tier Engine Architecture profiles, Vauzi-17 GMEM stride alignment, font atlas locking, and vertex OOB guards.
+- Vulkan 1.3 / 1.4 specification compliance, Samsung OneUI UBWC Framebuffer Guard, Eco-Cool DVFS, and LTPO 1-120Hz pacing.
+
+Download `STORM_DRIVER.zip` and install it via the GPU Driver Manager in your supported app or emulator settings.
+
+</div>
+
+</details>
+
+<details>
+<summary><strong>Español</strong></summary>
+
+<div>
+
+**Controlador gráfico Vulkan personalizado basado en Mesa Turnip y PanVK para GPU Adreno y ARM Mali.**
+
+- Soporte completo para Qualcomm Adreno 6xx-8xx (incluidos Adreno 840 y Adreno 830) y GPU ARM Mali / Immortalis.
+- Protección automática contra fugas de memoria con limpieza de caché LRU cada 180 segundos sin tirones.
+- Arquitectura aislada de 8 niveles por motor, alineación GMEM Vauzi-17 y protección de atlas de fuentes y vértices.
+- Compatibilidad con Vulkan 1.3 / 1.4, Samsung OneUI UBWC Framebuffer Guard, Eco-Cool DVFS y LTPO 1-120Hz.
+
+Descargue `STORM_DRIVER.zip` e instálelo desde el Gestor de controladores GPU en su aplicación o emulador compatible.
+
+</div>
+
+</details>
+
+<details>
+<summary><strong>Français</strong></summary>
+
+<div>
+
+**Pilote graphique Vulkan personnalisé haute performance basé sur Mesa Turnip et PanVK pour Adreno et ARM Mali.**
+
+- Prise en charge des GPU Qualcomm Adreno 6xx-8xx (dont Adreno 840 et 830) ainsi que ARM Mali / Immortalis.
+- Protection automatique contre les fuites mémoire avec purge du cache LRU toutes les 180 secondes sans saccades.
+- Architecture moteur isolée sur 8 niveaux, alignement GMEM Vauzi-17 et protection des atlas de polices et tampons de sommets.
+- Conformité Vulkan 1.3 / 1.4, Samsung OneUI UBWC Framebuffer Guard, Eco-Cool DVFS et LTPO 1-120Hz.
+
+Téléchargez `STORM_DRIVER.zip` puis installez-le via le gestionnaire de pilotes GPU de votre application ou émulateur.
+
+</div>
+
+</details>
+
+<details>
+<summary><strong>Italiano</strong></summary>
+
+<div>
+
+**Driver grafico Vulkan personalizzato ad alte prestazioni basato su Mesa Turnip e PanVK per GPU Adreno e ARM Mali.**
+
+- Supporto completo per GPU Qualcomm Adreno 6xx-8xx (inclusi Adreno 840 e 830) e ARM Mali / Immortalis.
+- Protezione automatica dalle perdite di memoria con pulizia della cache LRU ogni 180 secondi senza micro-scatti.
+- Architettura isolata a 8 livelli per engine, allineamento GMEM Vauzi-17 e protezione per atlanti dei font e vertex buffer.
+- Supporto Vulkan 1.3 / 1.4, Samsung OneUI UBWC Framebuffer Guard, Eco-Cool DVFS e frame pacing LTPO 1-120Hz.
+
+Scarica `STORM_DRIVER.zip` e installalo tramite il Gestore driver GPU nelle impostazioni della tua app o emulatore.
+
+</div>
+
+</details>
+
+<details>
+<summary><strong>Português (Brasil)</strong></summary>
+
+<div>
+
+**Driver gráfico Vulkan personalizado de alto desempenho baseado em Mesa Turnip e PanVK para GPUs Adreno e ARM Mali.**
+
+- Suporte completo para GPUs Qualcomm Adreno 6xx-8xx (incluindo Adreno 840 e 830) e ARM Mali / Immortalis.
+- Proteção automática contra vazamento de memória com limpeza de cache LRU a cada 180 segundos sem travamentos.
+- Arquitetura isolada em 8 níveis por engine, alinhamento GMEM Vauzi-17 e proteção de atlas de fontes e vértices.
+- Suporte a Vulkan 1.3 / 1.4, Samsung OneUI UBWC Framebuffer Guard, Eco-Cool DVFS e frame pacing LTPO 1-120Hz.
+
+Baixe o arquivo `STORM_DRIVER.zip` e instale-o pelo Gerenciador de Drivers de GPU do seu aplicativo ou emulador.
+
+</div>
+
+</details>
+
+<details>
+<summary><strong>Tiếng Việt</strong></summary>
+
+<div>
+
+**Trình điều khiển đồ họa Vulkan tùy chỉnh hiệu năng cao dựa trên Mesa Turnip và PanVK cho GPU Adreno và ARM Mali.**
+
+- Hỗ trợ đầy đủ GPU Qualcomm Adreno 6xx-8xx (gồm Adreno 840 và Adreno 830) cùng ARM Mali / Immortalis.
+- Tự động chống rò rỉ bộ nhớ khi chơi lâu bằng cơ chế dọn bộ đệm LRU mỗi 180 giây không gây giật khung hình.
+- Kiến trúc 8 tầng tách biệt theo engine, căn chỉnh GMEM Vauzi-17 và bảo vệ font atlas lẫn vertex buffer.
+- Tương thích Vulkan 1.3 / 1.4, Samsung OneUI UBWC Framebuffer Guard, Eco-Cool DVFS và LTPO 1-120Hz.
+
+Tải xuống `STORM_DRIVER.zip` và cài đặt qua trình quản lý driver GPU trong cài đặt ứng dụng hoặc trình giả lập.
+
+</div>
+
+</details>
+
+<details>
+<summary><strong>Беларуская</strong></summary>
+
+<div>
+
+**Кастомны высокапрадукцыйны графічны драйвер Vulkan на базе Mesa Turnip і PanVK для Adreno і ARM Mali.**
+
+- Падтрымка Qualcomm Adreno 6xx, 7xx, 8xx (уключаючы Adreno 840 і Adreno 830) і ARM Mali / Immortalis.
+- Аўтаматычная абарона ад уцечак відэапамяці праз ачыстку LRU-кэша кожныя 180 секунд без прасадак FPS.
+- Ізаляваныя 8-узроўневыя профілі рухавікоў, выраўноўванне GMEM і абарона шрыфтавых атласаў і буфераў вяршынь.
+- Падтрымка Vulkan 1.3 / 1.4, Samsung OneUI UBWC Framebuffer Guard, Eco-Cool DVFS і LTPO 1-120Hz.
+
+Спампуйце `STORM_DRIVER.zip` і абярыце яго праз менеджар драйвераў GPU ў наладах праграмы або эмулятара.
+
+</div>
+
+</details>
+
+<details>
+<summary><strong>Русский</strong></summary>
+
+<div>
+
+**Кастомный высокопроизводительный драйвер Vulkan на базе Mesa Turnip и PanVK для GPU Adreno и ARM Mali.**
+
+- Аппаратная поддержка Qualcomm Adreno 6xx-8xx (включая Adreno 840 и Adreno 830) и ARM Mali / Immortalis.
+- Защита от утечек памяти в длительных сессиях с очисткой LRU-кэша каждые 180 секунд без статтеров.
+- Изолированная 8-уровневая архитектура движков, выравнивание GMEM Vauzi-17 и защита 2D-атласов шрифтов и вершинных буферов.
+- Поддержка Vulkan 1.3 / 1.4, Samsung OneUI UBWC Framebuffer Guard, Eco-Cool DVFS и LTPO 1-120Hz Frame Pacing.
+
+Скачайте архив `STORM_DRIVER.zip` и выберите его в разделе Менеджер драйверов GPU вашего приложения или эмулятора.
+
+</div>
+
+</details>
+
+<details>
+<summary><strong>Українська</strong></summary>
+
+<div>
+
+**Кастомний високопродуктивний графічний драйвер Vulkan на базі Mesa Turnip і PanVK для Adreno та ARM Mali.**
+
+- Підтримка Qualcomm Adreno 6xx-8xx (зокрема Adreno 840 і Adreno 830) та графічних прискорювачів ARM Mali / Immortalis.
+- Автоматичний захист від витоків відеопам'яті з очищенням LRU-кешу кожні 180 секунд без статерів.
+- Ізольовані 8-рівневі профілі рушіїв, вирівнювання GMEM Vauzi-17 і захист атласів шрифтів та вершинних буферів.
+- Підтримка Vulkan 1.3 / 1.4, Samsung OneUI UBWC Framebuffer Guard, Eco-Cool DVFS та LTPO 1-120Hz Frame Pacing.
+
+Завантажте `STORM_DRIVER.zip` та встановіть його через Менеджер драйверів GPU у налаштуваннях застосунку або емулятора.
+
+</div>
+
+</details>
+
+<details>
+<summary><strong>اردو</strong></summary>
+
+<div dir="rtl">
+
+**Qualcomm Adreno اور ARM Mali GPUs کے لیے Mesa Turnip اور PanVK پر مبنی تیز رفتار کسٹم Vulkan ڈرائیور۔**
+
+- Qualcomm Adreno 6xx-8xx (بشمول Adreno 840 اور Adreno 830) اور ARM Mali / Immortalis GPU کی مکمل سپورٹ۔
+- طویل گیمنگ سیشنز میں میموری لیک سے بچاؤ کے لیے بغیر رکاوٹ ہر 180 سیکنڈ بعد خودکار LRU کیش صفائی۔
+- 8 درجوں پر مشتمل علیحدہ انجن پروفائلز، Vauzi-17 GMEM اسٹریڈ الائنمنٹ اور فونٹ و ورٹیکس بفر تحفظ۔
+- Vulkan 1.3 / 1.4 مطابقت، Samsung OneUI UBWC گارڈ، Eco-Cool DVFS اور LTPO 1-120Hz فریم پیسنگ۔
+
+`STORM_DRIVER.zip` ڈاؤن لوڈ کریں اور اپنی ایپ یا ایمولیٹر کے GPU ڈرائیور مینیجر سے اسے انسٹال و منتخب کریں۔
+
+</div>
+
+</details>
+
+<details>
+<summary><strong>العربية</strong></summary>
+
+<div dir="rtl">
+
+**تعريف Vulkan مخصص عالي الأداء مبني على Mesa Turnip وPanVK لمعالجات Adreno وARM Mali.**
+
+- دعم معالجات Qualcomm Adreno 6xx و7xx و8xx بما في ذلك Adreno 840 وAdreno 830 على منصات Snapdragon 8 Elite.
+- حماية تلقائية من تسرب ذاكرة الفيديو عبر تنظيف ذاكرة التخزين المؤقت LRU كل 180 ثانية دون تقطيع في الإطارات.
+- محاذاة GMEM ومعالجة أخطاء القنوات الرسومية وملفات تعريف مخصصة للألعاب والمحاكيات على Android وLinux.
+- توافق كامل مع معايير Vulkan 1.3 وVulkan 1.4 وتقنيات التبريد Eco-Cool DVFS ومزامنة الشاشة LTPO 1-120Hz.
+
+قم بتنزيل ملف `STORM_DRIVER.zip` وتثبيته مباشرة عبر مدير تعريفات GPU داخل التطبيق أو المحاكي المدعوم.
+
+</div>
+
+</details>
+
+<details>
+<summary><strong>हिन्दी</strong></summary>
+
+<div>
+
+**Qualcomm Adreno और ARM Mali GPU के लिए Mesa Turnip और PanVK पर आधारित हाई-परफॉर्मेंस कस्टम Vulkan ड्राइवर।**
+
+- Snapdragon 8 Elite के Adreno 840 व Adreno 830 सहित Qualcomm Adreno 6xx-8xx और ARM Mali / Immortalis GPU के लिए समर्थन।
+- लंबे गेमिंग सेशन में मेमोरी लीक रोकने के लिए बिना लैग के हर 180 सेकंड में स्वचालित LRU कैश क्लीनअप।
+- 8-टियर आइसोलेटेड इंजन प्रोफाइल, Vauzi-17 GMEM स्ट्राइड अलाइनमेंट और फॉन्ट एटलस व वर्टेक्स बफर सुरक्षा।
+- Vulkan 1.3 / 1.4 सपोर्ट, Samsung OneUI UBWC फ्रेमबफर गार्ड, Eco-Cool DVFS और LTPO 1-120Hz फ्रेम पेसिंग।
+
+`STORM_DRIVER.zip` डाउनलोड करें और अपने समर्थित ऐप या एमुलेटर की GPU ड्राइवर मैनेजर सेटिंग्स से इसे इंस्टॉल करें।
+
+</div>
+
+</details>
+
+<details>
+<summary><strong>বাংলা</strong></summary>
+
+<div>
+
+**Adreno এবং ARM Mali জিপিইউ-র জন্য Mesa Turnip ও PanVK ভিত্তিক উচ্চ-গতির কাস্টম Vulkan ড্রাইভার।**
+
+- Snapdragon 8 Elite প্ল্যাটফর্মের Adreno 840 ও Adreno 830 সহ Qualcomm Adreno 6xx-8xx এবং ARM Mali / Immortalis জিপিইউ সমর্থন।
+- দীর্ঘ গেমিং সেশনে মেমরি লিক রোধে প্রতি 180 সেকেন্ডে স্বয়ংক্রিয় LRU ক্যাশ রিক্লেইম ও ফ্রেম-স্টাটার মুক্ত পারফরম্যান্স।
+- Vauzi-17 GMEM স্ট্রাইড অ্যালাইনমেন্ট, 8-স্তরের ইঞ্জিন আর্কিটেকচার এবং ফন্ট ও ভার্টেক্স বাফার সুরক্ষা।
+- Vulkan 1.3 / 1.4 স্পেসিফিকেশন, Samsung OneUI UBWC গার্ড, Eco-Cool DVFS এবং LTPO 1-120Hz ফ্রেম পেসিং।
+
+`STORM_DRIVER.zip` আর্কাইভটি ডাউনলোড করে আপনার অ্যাপ বা এমুলেটরের GPU ড্রাইভার ম্যানেজার থেকে ইনস্টল ও নির্বাচন করুন।
+
+</div>
+
+</details>
+
+<details>
+<summary><strong>日本語</strong></summary>
+
+<div>
+
+**Mesa Turnip と PanVK を基盤とした Adreno / ARM Mali 向け高性能カスタム Vulkan ドライバ。**
+
+- Adreno 840 / 830 を含む Qualcomm Adreno 6xx-8xx および ARM Mali / Immortalis GPU に幅広く対応。
+- 180秒ごとの自動 LRU バッファキャッシュ回収により、長時間プレイ時のメモリリークとカクつきを防止。
+- 8段階のエンジン別プロファイル分離、Vauzi-17 GMEM ストライド整合、フォントと頂点バッファの保護を実装。
+- Vulkan 1.3 / 1.4 準拠、Samsung OneUI UBWC ガード、Eco-Cool DVFS、LTPO 1-120Hz フレームペーシングに対応。
+
+`STORM_DRIVER.zip` をダウンロードし、対応アプリまたはエミュレータの GPU ドライバマネージャからインストールして選択してください。
+
+</div>
+
+</details>
+
+<details>
+<summary><strong>简体中文</strong></summary>
+
+<div>
+
+**基于 Mesa Turnip 与 PanVK 打造的高性能定制 Vulkan 图形驱动，面向 Adreno 与 ARM Mali GPU。**
+
+- 全面支持 Qualcomm Adreno 6xx-8xx（含 Adreno 840 与 Adreno 830）及 ARM Mali / Immortalis GPU。
+- 针对长时间游戏会话提供自动内存泄漏防护，每 180 秒无卡顿回收 LRU 缓存并清理闲置描述符池。
+- 隔离的 8 级引擎架构配置、Vauzi-17 GMEM 步长对齐、2D 字体图集防撕裂及顶点缓冲区越界保护。
+- 支持 Vulkan 1.3 / 1.4 规范、Samsung OneUI UBWC 帧缓冲保护、Eco-Cool DVFS 与 LTPO 1-120Hz 帧率同步。
+
+下载 `STORM_DRIVER.zip` 后，在受支持的应用或模拟器的 GPU 驱动管理器中导入并启用该驱动包。
+
+</div>
+
+</details>
