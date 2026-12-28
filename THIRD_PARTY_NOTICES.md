@@ -1,0 +1,14 @@
+# Third-Party Notices - STORM DRIVER
+
+**STORM DRIVER** incorporates or interacts with open-source software, emulation cores, libraries, standards, and utilities developed by their respective authors. All trademarks and copyrights belong to their respective owners.
+
+## Attributed Components and Upstream Projects
+
+- **Базовые проекты и драйверы**: Mesa 3D, Turnip (Freedreno Vulkan), PanVK (ARM Mali Vulkan), Khronos Vulkan API Specifications.
+- **Наработки и исправления сообщества**: интеграция патчей Vauzi-17 для Adreno 710/720/722 и исправления утечек видеопамяти 4PDA #33080.
+- **Инструменты сборки и рантайма**: Android NDK, Meson, Ninja, CMake, Python, PowerShell, Bash, ZSTD, Android SurfaceFlinger и KGSL.
+- **Дизайн-система и экосистема**: единая стандартизация и автоматизация упаковки в рамках экосистемы STORM.
+
+## License Compliance
+
+Upstream third-party components retain their original licenses (MIT, Apache-2.0, BSD, MPL-2.0, LGPL, or GPL as specified in their respective source trees and upstream repositories).
