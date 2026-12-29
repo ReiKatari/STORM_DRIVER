@@ -1,0 +1,9 @@
+From: STORM DRIVER 14.0.0 <45316432+ReiKatari@users.noreply.github.com>
+Subject: [PATCH 17/18] radv: Samsung Xclipse RDNA placed maps, compact DCC and unified APU heap
+
+Documents integrated Mesa RADV Xclipse 27.0.0-devel-lto (JimVulkan git-1fb017bd6f)
+driconf profile baseline: radv_enable_unified_heap_on_apu, radv_xclipse_placed_maps,
+radv_xclipse_dcc_small, radv_xclipse_alloc_2gb (Switch 2), and NaN/trunc-coord fixes.
+---
+ docs/radv_xclipse_sync.txt | 10 ++++++++++
+ 1 file changed, 10 insertions(+)

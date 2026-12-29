@@ -1,0 +1,204 @@
+{
+  "schema": "storm.driver_manifest/2",
+  "version": "14.0.0",
+  "releaseDate": "2026-12-29",
+  "vulkanApi": "1.4.370",
+  "backends": {
+    "adreno_gen8": {
+      "library": "vulkan.adreno_gen8.so",
+      "upstream": "Mesa Turnip 27.0.0-R4 (git-da3f9ea9b1)",
+      "minApi": 28,
+      "gpus": [
+        "Adreno 825",
+        "Adreno 829",
+        "Adreno 830",
+        "Adreno 831",
+        "Adreno 840",
+        "Adreno 850"
+      ],
+      "socs": [
+        "SM8735",
+        "SM8750",
+        "SM8835",
+        "SM8845",
+        "SM8850"
+      ],
+      "entryPoints": [
+        "HMI"
+      ],
+      "loaderTier": "adrenotools_kgsl"
+    },
+    "adreno_a7xx_a6xx": {
+      "library": "vulkan.adreno_a7xx.so",
+      "fallbackAliases": [
+        "vulkan.freedreno.so",
+        "libvulkan_freedreno.so"
+      ],
+      "upstream": "Mesa Turnip 27.0.0-R4-patch (git-dbfb907dbf + MR !45752 + RE Engine AtomicInt64)",
+      "minApi": 24,
+      "gpus": [
+        "Adreno 610-660",
+        "Adreno 704-753",
+        "Adreno 810 (SM7635 A7xx ISA)"
+      ],
+      "entryPoints": [
+        "HMI"
+      ],
+      "loaderTier": "adrenotools_kgsl"
+    },
+    "arm_mali_sx2": {
+      "library": "libvulkan_malisx2.so",
+      "dedicatedArchive": "STORM_DRIVER_14.0.0_Mali_SX2.zip",
+      "upstream": "bmdhacks/malisx2 0.8.1 (62af14b8d4, PGO-trained)",
+      "minApi": 29,
+      "kernel": "arm_kbase (/dev/mali0, incl. kbase 1.5-1.17, Huawei G610, Pixel 8/9/10a, Allwinner A523/A527)",
+      "gpus": [
+        "Mali-G31",
+        "G51",
+        "G52",
+        "G76",
+        "G57",
+        "G68",
+        "G77",
+        "G78",
+        "G78AE",
+        "G310",
+        "G510",
+        "G610",
+        "G710",
+        "G615",
+        "G715",
+        "G620",
+        "G720",
+        "G625",
+        "G725",
+        "Immortalis-G925"
+      ],
+      "entryPoints": [
+        "HMI",
+        "vk_icdGetInstanceProcAddr",
+        "vk_icdNegotiateLoaderICDInterfaceVersion"
+      ],
+      "loaderTier": "direct_icd_or_adrenotools_hal",
+      "recommendedEnvUnset": [
+        "PAN_I_WANT_A_BROKEN_VULKAN_DRIVER",
+        "PAN_MESA_DEBUG",
+        "MESA_NO_ERROR",
+        "TU_DEBUG"
+      ]
+    },
+    "arm_mali_panvk": {
+      "library": "libvulkan_panfrost.so",
+      "dedicatedArchive": "STORM_DRIVER_14.0.0_Mali_PanVK.zip",
+      "upstream": "Mesa PanVK 27.0.0-devel (zenithblue git-521d5e60aa, zero libc++ dependency)",
+      "minApi": 29,
+      "kernel": "arm_kbase (/dev/mali0)",
+      "gpus": [
+        "Mali-G71 (v6)",
+        "Mali-G72 (v6)",
+        "Mali v7-v13",
+        "Mali-G1-Pro/Premium/Ultra (v14)"
+      ],
+      "entryPoints": [
+        "HMI",
+        "vk_icdGetInstanceProcAddr",
+        "vk_icdNegotiateLoaderICDInterfaceVersion"
+      ],
+      "loaderTier": "direct_icd_or_adrenotools_hal",
+      "recommendedEnv": {
+        "PAN_I_WANT_A_BROKEN_VULKAN_DRIVER": "1",
+        "PANVK_CMD_POOL_AUTOTRIM": "1",
+        "PANVK_COMPILE_HEAP_TRIM": "1",
+        "PANVK_BC_RAW": "lazy",
+        "PANVK_CSF_FS_IDLE_CLEAN": "1"
+      }
+    },
+    "samsung_xclipse": {
+      "library": "vulkan.radeon.so",
+      "dedicatedArchive": "STORM_DRIVER_14.0.0_Xclipse.zip",
+      "upstream": "Mesa RADV Xclipse 27.0.0-devel-lto (JimVulkan git-1fb017bd6f)",
+      "minApi": 34,
+      "gpus": [
+        "Xclipse 530",
+        "Xclipse 540",
+        "Xclipse 920",
+        "Xclipse 940",
+        "Xclipse 950"
+      ],
+      "entryPoints": [
+        "HMI",
+        "vk_icdGetInstanceProcAddr",
+        "vk_icdNegotiateLoaderICDInterfaceVersion"
+      ],
+      "loaderTier": "direct_icd_or_adrenotools_hal"
+    }
+  },
+  "deviceTiers": {
+    "flagship_8gb_plus": {
+      "ramThresholdMiB": 8192,
+      "shaderCacheMaxSize": "256M",
+      "switch2Ready": true,
+      "notes": "Snapdragon 8 Gen 2/3/Elite/Elite Gen 5, Dimensity 9300/9400+, Exynos 2400/2500"
+    },
+    "midrange_6gb": {
+      "ramThresholdMiB": 6144,
+      "shaderCacheMaxSize": "128M",
+      "switch2Ready": false,
+      "notes": "Snapdragon 7+ Gen 2/3, 7s Gen 3 (Adreno 810), Dimensity 8100-8400 (Mali-G610/G615/G720)"
+    },
+    "low_end_3gb_4gb_thermal_eco": {
+      "ramThresholdMiB": 4096,
+      "shaderCacheMaxSize": "64M",
+      "recommendedArchiveAdreno": "STORM_DRIVER_14.0.0_Lite.zip",
+      "recommendedArchiveMali": "STORM_DRIVER_14.0.0_Mali_SX2.zip",
+      "panvkLowRamEnv": {
+        "PANVK_CMD_POOL_AUTOTRIM": "1",
+        "PANVK_COMPILE_HEAP_TRIM": "1",
+        "PANVK_BC_AFRC": "1",
+        "PANVK_BC_RAW": "lazy",
+        "PANVK_CSF_FS_IDLE_CLEAN": "1"
+      },
+      "notes": "Mali-G31 (3.5GB addr headroom), Mali-G52/G57, Adreno 610/619/710/720 on 3-4GB RAM devices"
+    }
+  },
+  "switch2Extensions": [
+    "VK_EXT_mesh_shader",
+    "VK_EXT_vertex_input_dynamic_state",
+    "VK_EXT_graphics_pipeline_library",
+    "VK_KHR_map_memory2",
+    "VK_EXT_map_memory_placed",
+    "VK_KHR_dynamic_rendering_local_read",
+    "VK_EXT_host_image_copy",
+    "VK_EXT_astc_decode_mode",
+    "VK_KHR_fragment_shading_rate",
+    "VK_KHR_cooperative_matrix",
+    "VK_KHR_maintenance7",
+    "VK_KHR_maintenance8",
+    "VK_KHR_maintenance9",
+    "VK_KHR_synchronization2",
+    "VK_KHR_shader_atomic_int64",
+    "VK_EXT_robustness2",
+    "VK_KHR_unified_image_layouts"
+  ],
+  "emulatorsCovered": [
+    "dev.storm_switch",
+    "com.storm3ds.emulator",
+    "com.stormds.emulator",
+    "com.stormwiiu.emulator",
+    "com.stormgcw.emulator",
+    "com.stormsaturn.emulator",
+    "com.stormn64.emulator",
+    "com.stormdream.emulator",
+    "com.storm3do.emulator",
+    "com.stormjaguar.emulator",
+    "com.stormnes.emulator",
+    "com.stormsnes.emulator",
+    "com.stormgbca.emulator",
+    "com.stormmega.emulator",
+    "com.stormneogeo.emulator",
+    "com.stormgrafx.emulator",
+    "com.stormatari.emulator",
+    "com.stormspectrum.emulator",
+    "com.storm.retroarch"
+  ]
+}

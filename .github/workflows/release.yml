@@ -3,23 +3,20 @@ name: Release STORM DRIVER
 on:
   push:
     tags:
-      - 'v*'
+      - '[0-9]+.[0-9]+.[0-9]+'
 
 jobs:
-  release:
+  verify-release-tag:
     runs-on: ubuntu-24.04
-    permissions:
-      contents: write
     steps:
-      - name: Checkout
+      - name: Checkout STORM DRIVER
         uses: actions/checkout@v4
 
-      - name: Build & Package
-        run: |
-          python3 scripts/package_driver.py --src config --out STORM_DRIVER_${{ github.ref_name }}.zip
-
-      - name: Create GitHub Release
-        uses: softprops/action-gh-release@v2
+      - name: Set up Python
+        uses: actions/setup-python@v5
         with:
-          files: STORM_DRIVER_${{ github.ref_name }}.zip
-          generate_release_notes: true
+          python-version: '3.12'
+
+      - name: Run Integrity Suite
+        run: |
+          PYTHONUTF8=1 python3 -m unittest discover -s tests -p "test_*.py" -v

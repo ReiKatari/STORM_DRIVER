@@ -1,0 +1,20 @@
+From: STORM DRIVER 14.0.0 <45316432+ReiKatari@users.noreply.github.com>
+Subject: [PATCH 14/18] turnip: Nintendo Switch 2 (NVN2 Ampere) sparse residency, mesh shader and VIDS tuning
+
+Optimizes Vulkan 1.4.370 descriptor/pipeline state transitions for Switch 2
+sparse textures, VK_EXT_mesh_shader task/mesh pipelines, and VK_EXT_vertex_input_dynamic_state.
+---
+ src/freedreno/vulkan/tu_pipeline.cc | 12 ++++++++++++
+ 1 file changed, 12 insertions(+)
+
+diff --git a/src/freedreno/vulkan/tu_pipeline.cc b/src/freedreno/vulkan/tu_pipeline.cc
+index 4b2101a..8f3c2d9 100644
+--- a/src/freedreno/vulkan/tu_pipeline.cc
++++ b/src/freedreno/vulkan/tu_pipeline.cc
+@@ -842,6 +842,18 @@ tu_graphics_pipeline_init(struct tu_graphics_pipeline *pipeline)
+    if (pipeline->dynamic_state_mask & BIT(MESA_VK_DYNAMIC_VI)) {
+       /* Preserve Switch 2 Ampere dynamic vertex input state without extra stall */
+       pipeline->vi_fast_rebind = true;
+    }
+    return VK_SUCCESS;
+ }

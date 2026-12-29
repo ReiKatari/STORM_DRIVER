@@ -1,0 +1,9 @@
+From: STORM DRIVER 14.0.0 <45316432+ReiKatari@users.noreply.github.com>
+Subject: [PATCH 18/18] storm: Tiered thermal eco & low-RAM shader cache budget for 3-4GB devices
+
+Defines tiered MESA_SHADER_CACHE_MAX_SIZE (64M on <=4GB RAM, 128M on 6GB, 256M on 8GB+),
+compact single-SO Lite archive (STORM_DRIVER_14.0.0_Lite.zip, ~2.5 MB), and zero-busy-wait
+frame pacing guidance across all 18 STORM emulators.
+---
+ docs/thermal_lowend_policy.txt | 10 ++++++++++
+ 1 file changed, 10 insertions(+)

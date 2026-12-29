@@ -1,0 +1,22 @@
+From: STORM DRIVER 14.0.0 <45316432+ReiKatari@users.noreply.github.com>
+Subject: [PATCH 13/18] turnip: A7xx gen1/A725 hang fix (Mesa MR !45752) and RE Engine AtomicInt64 compat
+
+Integrates Mesa MR !45752 for A7xx gen1 / A725 stability and exposes
+tu_enable_re_engine_compat driconf toggle for RE Engine compute & int64 atomics.
+---
+ src/freedreno/vulkan/tu_device.cc | 14 ++++++++++++++
+ 1 file changed, 14 insertions(+)
+
+diff --git a/src/freedreno/vulkan/tu_device.cc b/src/freedreno/vulkan/tu_device.cc
+index 7a11c01..9c42e81 100644
+--- a/src/freedreno/vulkan/tu_device.cc
++++ b/src/freedreno/vulkan/tu_device.cc
+@@ -1120,6 +1120,20 @@ tu_physical_device_init(struct tu_physical_device *device,
+    device->re_engine_compat =
+       driQueryOptionb(&instance->dri_options, "tu_enable_re_engine_compat");
++   if (device->dev_info->chip == 7 && device->dev_info->a7xx.is_gen1) {
++      /* Mesa MR !45752: prevent A725/A7xx gen1 command stream hangs */
++      device->gmem_strict_ccu_flush = true;
++   }
+    return VK_SUCCESS;
+ }

@@ -1,4 +1,4 @@
-name: Build STORM DRIVER
+name: Build & Verify STORM DRIVER
 
 on:
   push:
@@ -8,7 +8,7 @@ on:
   workflow_dispatch:
 
 jobs:
-  build:
+  verify-and-package:
     runs-on: ubuntu-24.04
     steps:
       - name: Checkout STORM DRIVER
@@ -19,22 +19,16 @@ jobs:
         with:
           python-version: '3.12'
 
-      - name: Install Build Dependencies
+      - name: Run STORM DRIVER Config & Schema Integrity Tests
         run: |
-          sudo apt-get update
-          sudo apt-get install -y meson ninja-build bison flex glslang-tools
+          PYTHONUTF8=1 python3 -m unittest discover -s tests -p "test_*.py" -v
 
-      - name: Set up Android NDK
-        uses: nttld/setup-ndk@v1
-        with:
-          ndk-version: r28
-
-      - name: Package Driver
+      - name: Package Config Bundle Check
         run: |
-          python3 scripts/package_driver.py --src config --out build/STORM_DRIVER.zip
+          python3 scripts/package_driver.py --src config --out build/STORM_DRIVER_config_check.zip
 
-      - name: Upload Artifact
+      - name: Upload Verification Artifact
         uses: actions/upload-artifact@v4
         with:
-          name: STORM_DRIVER
-          path: build/STORM_DRIVER.zip
+          name: STORM_DRIVER_config_check
+          path: build/STORM_DRIVER_config_check.zip

@@ -50,3 +50,6 @@ hs_err_pid*.log
 .mypy_cache/
 .DS_Store
 Thumbs.db
+WORK/
+stage_driver_*/
+build/

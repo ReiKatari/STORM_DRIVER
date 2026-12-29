@@ -1,39 +1,23 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-NDK_DIR="${ANDROID_NDK_HOME:-/opt/android-ndk-r28}"
-BUILD_DIR="$(pwd)/build-android"
-INSTALL_DIR="$(pwd)/install-android"
-
+NDK_DIR="${ANDROID_NDK_HOME:-}"
 while [[ $# -gt 0 ]]; do
-    case $1 in
-        --ndk) NDK_DIR="$2"; shift 2 ;;
-        --build-dir) BUILD_DIR="$2"; shift 2 ;;
-        --install-dir) INSTALL_DIR="$2"; shift 2 ;;
-        *) echo "Unknown option: $1"; exit 1 ;;
-    esac
+  case "$1" in
+    --ndk) NDK_DIR="$2"; shift 2 ;;
+    *) shift ;;
+  esac
 done
 
-echo "=== Building STORM DRIVER 8.0.0 (Mesa Turnip / PanVK) with NDK: $NDK_DIR ==="
+if [ -z "$NDK_DIR" ]; then
+  echo "Error: specify Android NDK via --ndk or ANDROID_NDK_HOME"
+  exit 1
+fi
 
-export ANDROID_NDK_HOME="$NDK_DIR"
-export PATH="$NDK_DIR/toolchains/llvm/prebuilt/linux-x86_64/bin:$PATH"
+SCRIPT_DIR="$(cd "$(dirname "$0")" && pwd)"
+JOBS="${STORM_BUILD_JOBS:-2}"
+echo "Building STORM DRIVER 14.0.0 (Mesa 27.0.0 Turnip / PanVK / RADV) with NDK: $NDK_DIR (jobs=$JOBS)"
 
-meson setup "$BUILD_DIR" \
-    --cross-file ./scripts/android-aarch64.ini \
-    --prefix "$INSTALL_DIR" \
-    --buildtype release \
-    -Dplatforms=android \
-    -Dplatform-sdk-version=35 \
-    -Dandroid-stub=true \
-    -Dgallium-drivers=freedreno,panfrost \
-    -Dvulkan-drivers=freedreno,panfrost \
-    -Dfreedreno-kmds=kgsl,msm \
-    -Dshader-cache=enabled \
-    -Dshader-cache-default=true \
-    -Db_lto=true \
-    -Db_ndebug=true
+meson setup build-android   --cross-file "$SCRIPT_DIR/android-aarch64.ini"   -Dbuildtype=release   -Dplatforms=android   -Dplatform-sdk-version=35   -Dandroid-stub=true   -Dgallium-drivers=   -Dvulkan-drivers=freedreno,panfrost,amd   -Dfreedreno-kmds=kgsl   -Dglx=disabled   -Degl=disabled   -Dgles1=disabled   -Dgles2=disabled   -Dcpp_rtti=false
 
-ninja -C "$BUILD_DIR" install
-
-echo "=== Build finished! Artifacts in $INSTALL_DIR ==="
+ninja -C build-android -j "$JOBS"

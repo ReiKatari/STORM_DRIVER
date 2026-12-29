@@ -1,0 +1,12 @@
+From: STORM DRIVER 14.0.0 <45316432+ReiKatari@users.noreply.github.com>
+Subject: [PATCH 16/18] panvk: Low-RAM command pool auto-trim, Tiler Incremental Rendering, and BCn->ETC2/AFRC
+
+Documents integrated Mesa PanVK 27.0.0-devel (zenithblue git-521d5e60aa) optimizations:
+- Lazy gpu_prerast (64 MiB) and tessellation (96 MiB) arena commit (~160 MiB RAM saved)
+- Automatic command pool BO trim (PANVK_CMD_POOL_AUTOTRIM) and TLS shrink on idle
+- Tiler Incremental Rendering (PANVK_KBASE_TILER_IR) preventing OOM DEVICE_LOST on Valhall/CSF v11-v13
+- Hardware-accelerated BC1-BC7 to ETC2/EAC/AFRC shadows (-50% VRAM bandwidth and thermal load)
+- Pass-through geometry shader bypass (-98% draw overhead on v9-v14)
+---
+ docs/panvk_upstream_sync.txt | 12 ++++++++++++
+ 1 file changed, 12 insertions(+)

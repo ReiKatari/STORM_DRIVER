@@ -1,0 +1,12 @@
+From: STORM DRIVER 14.0.0 <45316432+ReiKatari@users.noreply.github.com>
+Subject: [PATCH 15/18] malisx2: kbase 1.5-1.17 compat, Huawei G610 swapchain, Pixel linear guard, G31 3.5GB headroom
+
+Documents integrated malisx2 0.8.1 (62af14b8d4) Arm Mali kbase fixes:
+- Allow legacy kbase interface versions 1.5..1.17 on Mali-G310/G510/G610/G710/G615/G715
+- Fallback ioctl path for Huawei Mali-G610 swapchain creation
+- Refuse compressed gralloc swapchain buffers on Pixel 8/9/10a to prevent DPU reboot
+- Reserve ~3.5 GiB VA headroom for games on 8 GiB VA Mali-G31 devices
+- Expose VK_KHR_map_memory2, VK_EXT_map_memory_placed, VK_EXT_graphics_pipeline_library, VK_EXT_astc_decode_mode
+---
+ docs/malisx2_upstream_sync.txt | 12 ++++++++++++
+ 1 file changed, 12 insertions(+)
