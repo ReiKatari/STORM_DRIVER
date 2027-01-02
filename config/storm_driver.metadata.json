@@ -1,14 +1,16 @@
 {
   "schema": "storm.driver_manifest/2",
-  "version": "14.0.0",
-  "releaseDate": "2026-12-29",
+  "version": "14.1.0",
+  "releaseDate": "2027-01-02",
   "vulkanApi": "1.4.370",
   "backends": {
     "adreno_gen8": {
       "library": "vulkan.adreno_gen8.so",
-      "upstream": "Mesa Turnip 27.0.0-R4 (git-da3f9ea9b1)",
+      "upstream": "Banners-Turnip 27.0.0-20270101-r4-A8xx (Mesa git-156afc3)",
       "minApi": 28,
       "gpus": [
+        "Adreno 810",
+        "Adreno 812",
         "Adreno 825",
         "Adreno 829",
         "Adreno 830",
@@ -46,9 +48,25 @@
       ],
       "loaderTier": "adrenotools_kgsl"
     },
+    "adreno_aio_lite": {
+      "library": "vulkan.freedreno.so",
+      "dedicatedArchive": "STORM_DRIVER_14.1.0_Lite.zip",
+      "upstream": "Banners-Turnip 27.0.0-20270101-r4-Banners-AIO (Mesa git-156afc3)",
+      "minApi": 24,
+      "gpus": [
+        "Adreno 6xx",
+        "Adreno 7xx",
+        "Adreno 710/720/722 (per-GPU registers)",
+        "Adreno 8xx"
+      ],
+      "entryPoints": [
+        "HMI"
+      ],
+      "loaderTier": "adrenotools_kgsl"
+    },
     "arm_mali_sx2": {
       "library": "libvulkan_malisx2.so",
-      "dedicatedArchive": "STORM_DRIVER_14.0.0_Mali_SX2.zip",
+      "dedicatedArchive": "STORM_DRIVER_14.1.0_Mali_SX2.zip",
       "upstream": "bmdhacks/malisx2 0.8.1 (62af14b8d4, PGO-trained)",
       "minApi": 29,
       "kernel": "arm_kbase (/dev/mali0, incl. kbase 1.5-1.17, Huawei G610, Pixel 8/9/10a, Allwinner A523/A527)",
@@ -89,7 +107,7 @@
     },
     "arm_mali_panvk": {
       "library": "libvulkan_panfrost.so",
-      "dedicatedArchive": "STORM_DRIVER_14.0.0_Mali_PanVK.zip",
+      "dedicatedArchive": "STORM_DRIVER_14.1.0_Mali_PanVK.zip",
       "upstream": "Mesa PanVK 27.0.0-devel (zenithblue git-521d5e60aa, zero libc++ dependency)",
       "minApi": 29,
       "kernel": "arm_kbase (/dev/mali0)",
@@ -109,28 +127,43 @@
         "PAN_I_WANT_A_BROKEN_VULKAN_DRIVER": "1",
         "PANVK_CMD_POOL_AUTOTRIM": "1",
         "PANVK_COMPILE_HEAP_TRIM": "1",
+        "PANVK_CMD_SLAB_CACHE": "1",
+        "PANVK_KBASE_TILER_IR": "1",
+        "PANVK_GS_PT_SKIP": "1",
+        "PANVK_BC_MODE": "lowmem",
+        "PANVK_BC_AFRC": "1",
         "PANVK_BC_RAW": "lazy",
+        "PANVK_CSF_SKIP_IDLE_SUBQUEUES": "1",
         "PANVK_CSF_FS_IDLE_CLEAN": "1"
       }
     },
     "samsung_xclipse": {
       "library": "vulkan.radeon.so",
-      "dedicatedArchive": "STORM_DRIVER_14.0.0_Xclipse.zip",
-      "upstream": "Mesa RADV Xclipse 27.0.0-devel-lto (JimVulkan git-1fb017bd6f)",
+      "dedicatedArchive": "STORM_DRIVER_14.1.0_Xclipse.zip",
+      "upstream": "Mesa RADV Xclipse 2.0.0 (JimVulkan 27.0.0-devel-lto git-27c7d7c, Vulkan 1.4.370, PGO)",
       "minApi": 34,
       "gpus": [
         "Xclipse 530",
         "Xclipse 540",
+        "Xclipse 550",
         "Xclipse 920",
         "Xclipse 940",
-        "Xclipse 950"
+        "Xclipse 950",
+        "Xclipse 960"
       ],
       "entryPoints": [
         "HMI",
         "vk_icdGetInstanceProcAddr",
         "vk_icdNegotiateLoaderICDInterfaceVersion"
       ],
-      "loaderTier": "direct_icd_or_adrenotools_hal"
+      "loaderTier": "direct_icd_or_adrenotools_hal",
+      "recommendedEnv": {
+        "RADV_XCLIPSE_NO_BC_EMU": "0"
+      },
+      "optionalLowLatencyEnv": {
+        "RADV_XCLIPSE_ANTILAG": "1"
+      },
+      "notes": "Disable emulator/Winlator BCn emulation; RADV Xclipse 2.0.0 decodes BC textures natively on GPU. RADV_XCLIPSE_ANTILAG=1 cuts input latency from ~51 ms to ~34 ms at equal FPS."
     }
   },
   "deviceTiers": {
@@ -138,27 +171,66 @@
       "ramThresholdMiB": 8192,
       "shaderCacheMaxSize": "256M",
       "switch2Ready": true,
-      "notes": "Snapdragon 8 Gen 2/3/Elite/Elite Gen 5, Dimensity 9300/9400+, Exynos 2400/2500"
+      "notes": "Snapdragon 8 Gen 2/3/Elite/Elite Gen 5, Dimensity 9300/9400+, Exynos 2400/2500/2600"
     },
     "midrange_6gb": {
       "ramThresholdMiB": 6144,
       "shaderCacheMaxSize": "128M",
       "switch2Ready": false,
-      "notes": "Snapdragon 7+ Gen 2/3, 7s Gen 3 (Adreno 810), Dimensity 8100-8400 (Mali-G610/G615/G720)"
+      "notes": "Snapdragon 7+ Gen 2/3, 7s Gen 3 (Adreno 810), Dimensity 8100-8400 (Mali-G610/G615/G720), Exynos 1480/1580/1680 (Xclipse 530/540/550)"
     },
     "low_end_3gb_4gb_thermal_eco": {
       "ramThresholdMiB": 4096,
       "shaderCacheMaxSize": "64M",
-      "recommendedArchiveAdreno": "STORM_DRIVER_14.0.0_Lite.zip",
-      "recommendedArchiveMali": "STORM_DRIVER_14.0.0_Mali_SX2.zip",
+      "recommendedArchiveAdreno": "STORM_DRIVER_14.1.0_Lite.zip",
+      "recommendedArchiveMali": "STORM_DRIVER_14.1.0_Mali_SX2.zip",
       "panvkLowRamEnv": {
         "PANVK_CMD_POOL_AUTOTRIM": "1",
         "PANVK_COMPILE_HEAP_TRIM": "1",
+        "PANVK_CMD_SLAB_CACHE": "1",
+        "PANVK_KBASE_TILER_IR": "1",
+        "PANVK_GS_PT_SKIP": "1",
+        "PANVK_BC_MODE": "lowmem",
         "PANVK_BC_AFRC": "1",
         "PANVK_BC_RAW": "lazy",
-        "PANVK_CSF_FS_IDLE_CLEAN": "1"
+        "PANVK_CSF_SKIP_IDLE_SUBQUEUES": "1",
+        "PANVK_CSF_FS_IDLE_CLEAN": "1",
+        "PANVK_MEM_BUDGET": "1",
+        "PANVK_MEM_BUDGET_HEADROOM_MB": "256"
       },
       "notes": "Mali-G31 (3.5GB addr headroom), Mali-G52/G57, Adreno 610/619/710/720 on 3-4GB RAM devices"
+    }
+  },
+  "oemQuirks": {
+    "samsung_oneui_8gen2": {
+      "env": {
+        "FD_DEV_FEATURES": "enable_tp_ubwc_flag_hint=1"
+      },
+      "appliesTo": "Adreno 740 (Snapdragon 8 Gen 2) on Samsung OneUI 7/8",
+      "notes": "Fixes UI flicker without swapping driver binaries."
+    },
+    "adreno_710_720_722": {
+      "env": {
+        "TU_DEBUG": "sysmem"
+      },
+      "appliesTo": "Adreno 710 / 720 / 722 stability fallback",
+      "notes": "Lite archive ships Banners-AIO with per-GPU register isolation for 710/720/722."
+    },
+    "adreno_8xx_fallback": {
+      "env": {
+        "TU_DEBUG": "sysmem"
+      },
+      "launchTriageEnv": {
+        "TU_DEBUG": "deck_emu"
+      },
+      "appliesTo": "Adreno 810/812/825/829/830/840/850 crash or glitch fallback"
+    },
+    "xclipse_antilag": {
+      "env": {
+        "RADV_XCLIPSE_ANTILAG": "1"
+      },
+      "appliesTo": "Samsung Exynos Xclipse 530/540/550/920/940/950/960",
+      "notes": "Keeps CPU from running ahead of GPU (measured ~51 ms -> ~34 ms latency at equal FPS)."
     }
   },
   "switch2Extensions": [

@@ -33,8 +33,8 @@ def package(source_dir: str, output_zip: str) -> None:
 
 
 if __name__ == "__main__":
-    parser = argparse.ArgumentParser(description="Package STORM DRIVER 14.0.0 for AdrenoTools / STORM Emulators")
+    parser = argparse.ArgumentParser(description="Package STORM DRIVER 14.1.0 for AdrenoTools / STORM Emulators")
     parser.add_argument("--src", default="config", help="Source directory containing binaries and meta.json")
-    parser.add_argument("--out", default="STORM_DRIVER_14.0.0.zip", help="Output zip archive")
+    parser.add_argument("--out", default="STORM_DRIVER_14.1.0.zip", help="Output zip archive")
     args = parser.parse_args()
     package(args.src, args.out)

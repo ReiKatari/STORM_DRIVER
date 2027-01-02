@@ -1,12 +1,12 @@
 {
   "schemaVersion": 1,
   "name": "STORM DRIVER",
-  "description": "Universal Multi-Platform Vulkan 1.4.370 Driver: Qualcomm Adreno 840 / 830 / 825 / Snapdragon 8 Elite Gen 5 (SM8850 / SM8750 Oryon v2) Turnip 27.0.0-R4, Adreno 7xx / 6xx Turnip 27.0.0-R4-patch (Mesa MR !45752 & RE Engine AtomicInt64) - Nintendo Switch 2 (18 Titles) & All 18 STORM Emulators - Zero-Hallucination Verified Driconf, Low-RAM & Thermal Eco Profiles",
-  "version": "14.0.0",
-  "author": "STORM SOFT and Mesa Community",
-  "packageVersion": "14.0.0",
-  "vendor": "Mesa / STORM SOFT",
-  "driverVersion": "14.0.0",
+  "description": "Universal Multi-Platform Vulkan 1.4.370 Driver: Qualcomm Adreno 850 / 840 / 830 / 825 / 812 / 810 (SM8850 / SM8750 Oryon v2) Banners-Turnip 27.0.0-20270101-r4-A8xx (git-156afc3), Adreno 7xx / 6xx Turnip 27.0.0-R4-patch (Mesa MR !45752 & RE Engine AtomicInt64) - Nintendo Switch 2 (18 Titles) & All 18 STORM Emulators - Zero-Hallucination Verified Driconf, Low-RAM & Thermal Eco Profiles",
+  "version": "14.1.0",
+  "author": "STORM TEAM and Mesa Community",
+  "packageVersion": "14.1.0",
+  "vendor": "Mesa / STORM TEAM",
+  "driverVersion": "14.1.0",
   "minApi": 24,
   "libraryName": "vulkan.freedreno.so"
 }

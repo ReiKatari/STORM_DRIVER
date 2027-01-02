@@ -16,7 +16,7 @@ fi
 
 SCRIPT_DIR="$(cd "$(dirname "$0")" && pwd)"
 JOBS="${STORM_BUILD_JOBS:-2}"
-echo "Building STORM DRIVER 14.0.0 (Mesa 27.0.0 Turnip / PanVK / RADV) with NDK: $NDK_DIR (jobs=$JOBS)"
+echo "Building STORM DRIVER 14.1.0 (Mesa 27.0.0 Turnip / PanVK / RADV) with NDK: $NDK_DIR (jobs=$JOBS)"
 
 meson setup build-android   --cross-file "$SCRIPT_DIR/android-aarch64.ini"   -Dbuildtype=release   -Dplatforms=android   -Dplatform-sdk-version=35   -Dandroid-stub=true   -Dgallium-drivers=   -Dvulkan-drivers=freedreno,panfrost,amd   -Dfreedreno-kmds=kgsl   -Dglx=disabled   -Degl=disabled   -Dgles1=disabled   -Dgles2=disabled   -Dcpp_rtti=false
 

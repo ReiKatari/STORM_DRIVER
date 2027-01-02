@@ -1,0 +1,12 @@
+# STORM DRIVER 14.1.0 Specification Patch 0020
+# Component: Samsung Exynos Xclipse RDNA (vulkan.radeon.so)
+# Upstream: JimVulkan/radv-xclipse v2.0.0 (Mesa 27.0.0-devel-lto git-27c7d7cb80, Vulkan 1.4.370, PGO)
+# Notes:
+# - Expands GPU support to Xclipse 530 / 540 / 550 / 920 / 940 / 950 / 960.
+# - Enables working ray tracing on Xclipse 920 / 940 / 950 / 960 (~1.7x faster RT on 920/940).
+# - Faster task and mesh shaders and lifted indirect task draw limit (Switch 2 NVN2 readiness).
+# - Fixes shader spill/array overwrite GPU hangs (#38), event waits (#48), occlusion query stalls
+#   on Xclipse 950 (#50), and dual-source blending (#34).
+# - Faster shader compilation and lower per-pipeline RAM footprint (~45 upstream Mesa fixes).
+# - Verified .rodata switches: RADV_XCLIPSE_ANTILAG=1 (latency ~51 ms -> ~34 ms),
+#   RADV_XCLIPSE_NO_BC_EMU=0 (disable emulator-side BCn emulation).

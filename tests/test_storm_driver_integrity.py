@@ -12,7 +12,7 @@ BUILD_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DRIVER_ROOT = os.path.dirname(BUILD_ROOT)
 CONFIG_DIR = os.path.join(BUILD_ROOT, "config")
 FILES_DIR = os.path.join(DRIVER_ROOT, "Files")
-VERSION = "14.0.0"
+VERSION = "14.1.0"
 
 EXPECTED_ARCHIVES = {
     f"STORM_DRIVER_{VERSION}.zip": {
@@ -204,8 +204,9 @@ class StormDriverConfigTests(unittest.TestCase):
             m = json.load(f)
         self.assertEqual(m["schema"], "storm.driver_manifest/2")
         self.assertEqual(m["version"], VERSION)
-        for key in ("adreno_gen8", "adreno_a7xx_a6xx", "arm_mali_sx2", "arm_mali_panvk", "samsung_xclipse"):
+        for key in ("adreno_gen8", "adreno_a7xx_a6xx", "adreno_aio_lite", "arm_mali_sx2", "arm_mali_panvk", "samsung_xclipse"):
             self.assertIn(key, m["backends"])
+        self.assertIn("oemQuirks", m)
 
     def test_zero_unicode_dashes_in_new_files(self):
         check_files = [
@@ -216,13 +217,42 @@ class StormDriverConfigTests(unittest.TestCase):
             os.path.join(BUILD_ROOT, "docs", "ARCHITECTURE.md"),
             os.path.join(BUILD_ROOT, "docs", "INSTALLATION.md"),
             os.path.join(BUILD_ROOT, "docs", "EMULATOR_INTEGRATION_GUIDE.md"),
-            os.path.join(BUILD_ROOT, "package_driver_1400.ps1"),
+            os.path.join(BUILD_ROOT, "package_driver_1410.ps1"),
         ]
         for fp in check_files:
             with open(fp, encoding="utf-8") as f:
                 txt = f.read()
             for ch in FORBIDDEN_UNICODE_DASHES:
                 self.assertNotIn(ch, txt, f"Forbidden Unicode dash/ellipsis {repr(ch)} in {fp}")
+
+    def test_brand_and_root_hygiene_compliance(self):
+        active_files = [
+            os.path.join(CONFIG_DIR, "meta.json"),
+            os.path.join(CONFIG_DIR, "storm_driver.metadata.json"),
+            os.path.join(BUILD_ROOT, "package_driver_1410.ps1"),
+            os.path.join(BUILD_ROOT, "README.md"),
+            os.path.join(BUILD_ROOT, "THIRD_PARTY_NOTICES.md"),
+            os.path.join(BUILD_ROOT, "docs", "ARCHITECTURE.md"),
+            os.path.join(BUILD_ROOT, "docs", "INSTALLATION.md"),
+            os.path.join(BUILD_ROOT, "docs", "EMULATOR_INTEGRATION_GUIDE.md"),
+        ]
+        for fp in active_files:
+            with open(fp, encoding="utf-8") as f:
+                txt = f.read()
+            self.assertNotIn("STORM SOFT", txt, f"Legacy brand 'STORM SOFT' found in {fp}")
+            self.assertIsNone(re.search(r"STORM TEAM\s+(?:v?13|v?14|v?9|v?10|v?11|v?12)", txt), f"Versioned team brand found in {fp}")
+        with open(os.path.join(CONFIG_DIR, "meta.json"), encoding="utf-8") as f:
+            meta = json.load(f)
+        for k in ("version", "packageVersion", "driverVersion"):
+            self.assertFalse(str(meta[k]).lower().startswith("v"), f"Forbidden v prefix in meta.json:{k}={meta[k]}")
+        self.assertFalse(os.path.exists(os.path.join(BUILD_ROOT, "storm_release_gate_receipt.json")), "Stray receipt must not exist at repo root")
+        ui_files = []
+        for dirpath, dirnames, filenames in os.walk(BUILD_ROOT):
+            dirnames[:] = [d for d in dirnames if d not in (".git", ".agents", "WORK", "__pycache__")]
+            for fn in filenames:
+                if fn.lower().endswith((".html", ".htm", ".css", ".js", ".mjs", ".tsx", ".jsx")):
+                    ui_files.append(os.path.join(dirpath, fn))
+        self.assertEqual(ui_files, [], f"Driver repo must not contain UI/web files: {ui_files}")
 
 
 class StormDriverArchiveAndEmulatorActivationTests(unittest.TestCase):
@@ -309,6 +339,49 @@ class StormDriverArchiveAndEmulatorActivationTests(unittest.TestCase):
                         blob,
                         f"HALLUCINATED DRICONF OPTION '{opt}' in <device driver='{drv}'> not found in binary .rodata!",
                     )
+
+    def test_metadata_env_knobs_verified_in_binary_rodata(self):
+        self._skip_if_no_archives()
+        zpath = os.path.join(FILES_DIR, f"STORM_DRIVER_{VERSION}.zip")
+        with open(os.path.join(CONFIG_DIR, "storm_driver.metadata.json"), encoding="utf-8") as f:
+            manifest = json.load(f)
+        with zipfile.ZipFile(zpath, "r") as zf:
+            gen8_blob = zf.read("vulkan.adreno_gen8.so")
+            elf_gen8 = parse_elf64_arm64(gen8_blob)
+            self.assertTrue(elf_gen8["valid"])
+            self.assertEqual(elf_gen8["machine"], 183)
+            self.assertIn("HMI", elf_gen8["exported"])
+            self.assertNotIn("libc++.so", elf_gen8["needed"])
+
+            a7xx_blob = zf.read("vulkan.adreno_a7xx.so")
+            panvk_blob = zf.read("libvulkan_panfrost.so")
+            radv_blob = zf.read("vulkan.radeon.so")
+
+        # Verify every PanVK env var in recommendedEnv and panvkLowRamEnv
+        panvk_envs = set(manifest["backends"]["arm_mali_panvk"]["recommendedEnv"].keys())
+        panvk_envs |= set(manifest["deviceTiers"]["low_end_3gb_4gb_thermal_eco"]["panvkLowRamEnv"].keys())
+        for env_key in sorted(panvk_envs):
+            self.assertIn(env_key.encode("ascii"), panvk_blob, f"Missing PanVK env knob in .rodata: {env_key}")
+
+        # Verify every RADV env var
+        radv_envs = set(manifest["backends"]["samsung_xclipse"]["recommendedEnv"].keys())
+        radv_envs |= set(manifest["backends"]["samsung_xclipse"]["optionalLowLatencyEnv"].keys())
+        radv_envs |= set(manifest["oemQuirks"]["xclipse_antilag"]["env"].keys())
+        for env_key in sorted(radv_envs):
+            self.assertIn(env_key.encode("ascii"), radv_blob, f"Missing RADV env knob in .rodata: {env_key}")
+
+        # Verify Turnip OEM quirk env vars and values
+        self.assertIn(b"FD_DEV_FEATURES", a7xx_blob)
+        self.assertIn(b"enable_tp_ubwc_flag_hint", a7xx_blob)
+        self.assertIn(b"TU_DEBUG", gen8_blob)
+        self.assertIn(b"sysmem", gen8_blob)
+        self.assertIn(b"deck_emu", gen8_blob)
+
+        # Verify updated upstream commits exist in packaged .so binaries
+        self.assertIn(b"156afc3340", gen8_blob)
+        self.assertIn(b"27c7d7cb80", radv_blob)
+        with zipfile.ZipFile(os.path.join(FILES_DIR, f"STORM_DRIVER_{VERSION}_Lite.zip"), "r") as zf_lite:
+            self.assertIn(b"156afc3340", zf_lite.read("vulkan.freedreno.so"))
 
     def test_18_emulator_selection_and_compatibility_simulation(self):
         """Simulates exact driver filter + .so selection logic of STORM SWITCH, 13 Group A, and 3 Group B emulators."""

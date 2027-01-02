@@ -21,21 +21,21 @@
 
 | Архитектура | Процессоры / Платформы | Графический ускоритель |
 | :--- | :--- | :--- |
-| **Adreno 8xx** | Snapdragon 8 Elite Gen 5 (SM8850), Snapdragon 8 Elite (SM8750) | Adreno 840, Adreno 830 |
+| **Adreno 8xx** | Snapdragon 8 Elite Gen 5 (SM8850), Snapdragon 8 Elite (SM8750) | Adreno 850, 840, 830, 825, 812, 810 |
 | **Adreno 7xx** | Snapdragon 8 Gen 3, 8 Gen 2, 8+ Gen 1, 8 Gen 1, 7+ Gen 2, 7s Gen 2, 7 Gen 3, 7+ Gen 3 | Adreno 750, 740, 730, 725, 722, 720, 710 |
 | **Adreno 6xx** | Snapdragon 888, 870, 865, 855, 845, 778G, 765G, 720G | Adreno 660, 650, 640, 630, 642L, 620, 619, 618, 610 |
 | **ARM Mali (v7-v13 SX2 & v6-v14 PanVK)** | MediaTek Dimensity / Helio, Google Tensor (Pixel 6-10a), Huawei Kirin, Allwinner A523/A527 | Mali-G31, G51, G52, G71, G72, G76, G57, G68, G77, G78, G310, G510, G610, G710, G615, G715, G620, G720, G625, G725, Immortalis-G925, Mali-G1-Ultra |
-| **Samsung Xclipse (RDNA)** | Samsung Exynos 1480, 1580, 2200, 2400, 2500 | Xclipse 530, 540, 920, 940, 950 |
+| **Samsung Xclipse (RDNA)** | Samsung Exynos 1480, 1580, 1680, 2200, 2400, 2500, 2600 | Xclipse 530, 540, 550, 920, 940, 950, 960 |
 
-### Дистрибутивы релиза 14.0.0 (`STORM SERTIFICATE`, POSIX `0755`/`0644`)
+### Дистрибутивы релиза 14.1.0 (`STORM SERTIFICATE`, POSIX `0755`/`0644`)
 
 | Архив | Назначение | Целевые GPU | Min API |
 | :--- | :--- | :--- | :--- |
-| `STORM_DRIVER_14.0.0.zip` | **Universal Multi-Platform All-in-One** | Adreno 6xx/7xx/8xx (`Turnip 27.0.0-R4/R4-patch`) + встроенные `malisx2 0.8.1`, `PanVK 27.0.0`, `RADV 27.0.0` | API 24 (Gen8: 28+) |
-| `STORM_DRIVER_14.0.0_Lite.zip` | **Compact Low-RAM / Legacy Adreno (~2.5 МБ)** | Бюджетные и старые Adreno 6xx / 710 / 720 / 722 (3-4 ГБ ОЗУ) | API 24 |
-| `STORM_DRIVER_14.0.0_Mali_SX2.zip` | **Dedicated Arm Mali SX2 (`malisx2 0.8.1`)** | Arm Mali v7-v13 (`G31..G925`, kbase 1.5-1.17, Huawei G610, Pixel 8/9/10a, Allwinner) | API 29 |
-| `STORM_DRIVER_14.0.0_Mali_PanVK.zip` | **Dedicated Arm Mali PanVK (`Mesa 27.0.0`)** | Arm Mali v6 (`G71/G72`), v7-v13, v14 (`Mali-G1-Ultra`), Low-VRAM (BCn->AFRC, `-160 МБ RAM`) | API 29 |
-| `STORM_DRIVER_14.0.0_Xclipse.zip` | **Dedicated Samsung Xclipse (`RADV 27.0.0`)** | Samsung Exynos Xclipse 530 / 540 / 920 / 940 / 950 | API 34 |
+| `STORM_DRIVER_14.1.0.zip` | **Universal Multi-Platform All-in-One** | Adreno 6xx/7xx/8xx (`Banners-Turnip A8xx` + `Turnip R4-patch`) + встроенные `malisx2 0.8.1`, `PanVK 27.0.0`, `RADV Xclipse 2.0.0` | API 24 (Gen8: 28+) |
+| `STORM_DRIVER_14.1.0_Lite.zip` | **Compact All-SoC Adreno AIO (~2.7 МБ)** | Все Adreno 6xx / 7xx / 710 / 720 / 722 / 8xx (`Banners-AIO`, изоляция регистров, 3-4 ГБ ОЗУ) | API 24 |
+| `STORM_DRIVER_14.1.0_Mali_SX2.zip` | **Dedicated Arm Mali SX2 (`malisx2 0.8.1`)** | Arm Mali v7-v13 (`G31..G925`, kbase 1.5-1.17, Huawei G610, Pixel 8/9/10a, Allwinner) | API 29 |
+| `STORM_DRIVER_14.1.0_Mali_PanVK.zip` | **Dedicated Arm Mali PanVK (`Mesa 27.0.0`)** | Arm Mali v6 (`G71/G72`), v7-v13, v14 (`Mali-G1-Ultra`), Low-VRAM (BCn->AFRC, `-160 МБ RAM`) | API 29 |
+| `STORM_DRIVER_14.1.0_Xclipse.zip` | **Dedicated Samsung Xclipse (`RADV 2.0.0`)** | Samsung Exynos Xclipse 530 / 540 / 550 / 920 / 940 / 950 / 960 (RT, Task/Mesh, Anti-Lag) | API 34 |
 
 ## Происхождение и форки
 
@@ -51,7 +51,7 @@
 
 ## Ключевые возможности
 
-- **Релиз 14.0.0 (Vulkan 1.4.370, 5 реальных ARM64 бэкендов):** раздельные оптимизированные бинарники `Turnip 27.0.0-R4` (Gen8 / Adreno 840), `Turnip 27.0.0-R4-patch` (A7xx/A725 Mesa MR !45752 + RE Engine `AtomicInt64`), `bmdhacks/malisx2 0.8.1` PGO (Mali v7-v13), `Mesa PanVK 27.0.0-devel` (Mali v6-v14, BCn->AFRC, `-160 МБ RAM`) и `Mesa RADV 27.0.0-devel-lto` (Samsung Xclipse), плюс 100% `.rodata`-верифицированный driconf для всех 18 эмуляторов STORM и всех 18 игр Nintendo Switch 2.
+- **Релиз 14.1.0 (Vulkan 1.4.370, 6 реальных ARM64 бэкендов):** обновлены `Banners-Turnip 27.0.0-20270101-r4-A8xx` (Gen8 / Adreno 810-850, `git-156afc3`), `Banners-AIO` (Lite 2.7 МБ для всех Adreno включая 710/720/722) и `JimVulkan RADV Xclipse 2.0.0` (`git-27c7d7c`, PGO, RT на 920/940/950/960, Task/Mesh, фикс зависаний `#38/#48/#50/#34`, Anti-Lag `51->34 ms`), сохранены `Turnip 27.0.0-R4-patch` (MR !45752 + RE Engine `AtomicInt64`), `bmdhacks/malisx2 0.8.1` PGO и `Mesa PanVK 27.0.0-devel` с расширенными `.rodata`-верифицированными low-RAM/Tiler-IR/GS-skip профилями и OEM-квирками.
 
 - **Поддержка Adreno 840 (SM8850) и Adreno 830 (SM8750)**: аппаратная калибровка регистров `reg_size_vec4 = 96`, макро-тайлинг 24 МБ GMEM, поддержка 16 слайсов L2-кэша и Wave64 Occupancy для Snapdragon 8 Elite и Snapdragon 8 Elite Gen 5.
 - **Исправление Vauzi-17 для Adreno 710/720/722**: строгое выравнивание шага GMEM-тайлов (64/128-byte stride alignment), полностью устраняющее полосы, градиентный шум и расслоение текстур.
@@ -74,7 +74,7 @@
 
 ## Установка и запуск
 
-- **Установка готового пакета драйвера**: загрузите подходящий архив релиза (`STORM_DRIVER_14.0.0.zip`, `STORM_DRIVER_14.0.0_Lite.zip`, `STORM_DRIVER_14.0.0_Mali_SX2.zip`, `STORM_DRIVER_14.0.0_Mali_PanVK.zip` или `STORM_DRIVER_14.0.0_Xclipse.zip`) из раздела релизов и откройте поддерживаемый эмулятор (все 18 эмуляторов STORM, ARMSX2, Dolphin, PPSSPP, Vita3K, Eden, Winlator).
+- **Установка готового пакета драйвера**: загрузите подходящий архив релиза (`STORM_DRIVER_14.1.0.zip`, `STORM_DRIVER_14.1.0_Lite.zip`, `STORM_DRIVER_14.1.0_Mali_SX2.zip`, `STORM_DRIVER_14.1.0_Mali_PanVK.zip` или `STORM_DRIVER_14.1.0_Xclipse.zip`) из раздела релизов и откройте поддерживаемый эмулятор (все 18 эмуляторов STORM, ARMSX2, Dolphin, PPSSPP, Vita3K, Eden, Winlator).
 - **Активация в менеджере GPU**: перейдите в Настройки -> Менеджер драйверов GPU, нажмите Установить, укажите файл `STORM_DRIVER.zip` и выберите **STORM DRIVER** активным драйвером.
 - **Подготовка среды сборки из исходников**: используйте Linux (Ubuntu / Debian) или Windows с подсистемой WSL2, установив Android NDK, Python, Meson, Ninja и CMake.
 - **Применение патчей и компиляция**: выполните `./scripts/apply_patches.sh /path/to/mesa-src` и соберите драйвер через `./scripts/build-storm-driver.sh --ndk /path/to/android-ndk`.
@@ -82,7 +82,7 @@
 
 ## Благодарности
 
-- **Базовые проекты и драйверы**: Mesa 3D (Turnip 27.0.0-R4/R4-patch, PanVK 27.0.0, RADV 27.0.0), `bmdhacks/malisx2` (0.8.1), `zenithblue-oss/panvk-kbase-android`, `JimVulkan/radv-xclipse`, `StevenMXZ/Adreno-Tools-Drivers`, Khronos Vulkan 1.4.370 API Specifications.
+- **Базовые проекты и драйверы**: Mesa 3D (Banners-Turnip 27.0.0-20270101-r4 A8xx/AIO, Turnip 27.0.0-R4-patch, PanVK 27.0.0, RADV Xclipse 2.0.0), `The412Banner/Banners-Turnip`, `bmdhacks/malisx2` (0.8.1), `zenithblue-oss/panvk-kbase-android`, `JimVulkan/radv-xclipse`, `StevenMXZ/Adreno-Tools-Drivers`, Khronos Vulkan 1.4.370 API Specifications.
 - **Наработки и исправления сообщества**: интеграция патчей Vauzi-17 для Adreno 710/720/722 и исправления утечек видеопамяти 4PDA #33080.
 - **Инструменты сборки и рантайма**: Android NDK, Meson, Ninja, CMake, Python, PowerShell, Bash, ZSTD, Android SurfaceFlinger и KGSL.
 - **Дизайн-система и экосистема**: единая стандартизация и автоматизация упаковки в рамках экосистемы STORM.

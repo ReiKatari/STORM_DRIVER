@@ -1,0 +1,13 @@
+# STORM DRIVER 14.1.0 Specification Patch 0019
+# Component: Qualcomm Adreno Gen8 (A8xx) & All-SoC AIO Lite
+# Upstream: The412Banner/Banners-Turnip v27.0.0-20270101-r4 (Mesa main git-156afc3340, Vulkan 1.4.370)
+# Notes:
+# - Replaces plain stock Turnip v27-r4 in vulkan.adreno_gen8.so with Banners-Turnip A8xx stack
+#   covering Adreno 810 / 812 / 825 / 829 / 830 / 840 / 850 (SM8735 / SM8750 / SM8835 / SM8845 / SM8850).
+# - Upgrades STORM_DRIVER_14.1.0_Lite.zip (vulkan.freedreno.so, ~2.7 MB) to Banners-AIO,
+#   carrying per-GPU isolated fixes for Adreno 6xx, 7xx, 710 / 720 / 722 registers, and 8xx.
+# - Retains Turnip 27.0.0-R4-patch (dbfb907dbf, MR !45752 + RE Engine AtomicInt64) as
+#   vulkan.adreno_a7xx.so / vulkan.freedreno.so inside the Universal archive.
+# - Verified .rodata OEM quirks:
+#   * Samsung OneUI 7/8 Adreno 740 flicker: FD_DEV_FEATURES=enable_tp_ubwc_flag_hint=1
+#   * Adreno 710/720/722 & A8xx triage: TU_DEBUG=sysmem | TU_DEBUG=deck_emu
